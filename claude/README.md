@@ -14,7 +14,7 @@ ai-plugins/
 └── claude/
     ├── plugins/
     │   └── work/
-    │       ├── .claude-plugin/plugin.json   ← 플러그인 정의 (work, v0.13.1)
+    │       ├── .claude-plugin/plugin.json   ← 플러그인 정의 (work, v0.14.0)
     │       └── skills/                       ← 스킬 25종 (/work:* 로 호출)
     ├── INSTALL.md
     └── README.md             ← 이 문서
@@ -23,7 +23,7 @@ ai-plugins/
 | 항목 | 값 |
 |---|---|
 | 마켓플레이스 이름 | `dhmkchs` |
-| 플러그인 | `work@dhmkchs` (v0.13.1) |
+| 플러그인 | `work@dhmkchs` (v0.14.0) |
 | 저장소 | `github.com/dhmkchs/ai-plugins` |
 | 대상 스택 | JavaScript / TypeScript, Java (Spring) |
 
@@ -49,7 +49,7 @@ Claude Code 세션 안에서는 슬래시 커맨드로도 같다.
 
 ```bash
 claude plugin list
-# > work@dhmkchs   Version: 0.13.1   Scope: user   Status: enabled
+# > work@dhmkchs   Version: 0.14.0   Scope: user   Status: enabled
 ```
 
 비공개 저장소면 설치하는 쪽이 저장소 읽기 권한(SSH 키 또는 토큰)을 가지고 있어야 한다.
@@ -137,7 +137,7 @@ cd claude/plugins/work && zip -r ../../../work.plugin . -x "*.DS_Store"
 **플랜 파일(`.claude/plans/<TICKET>.md`)이 사슬 전체의 backbone**이다. `/work:status`로 언제든 현재 위치를 확인한다.
 설계·구현 보조 스킬(`adr`·`api`·`migrate`·`e2e`)은 사슬 옆에서 필요할 때 끼어든다.
 
-### 전체 명령 (25종)
+### 전체 명령 (26종)
 
 | 명령 | 하는 일 |
 |---|---|
@@ -160,6 +160,7 @@ cd claude/plugins/work && zip -r ../../../work.plugin . -x "*.DS_Store"
 | `/work:debug` | 재현 → 국소화 → 가설 → 최소수정 → 회귀방지 |
 | `/work:refactor` | 구조 개선. git 이력으로 후보 → 삭제 테스트 → 의존성 분류 → 설계 2회 → before/after 지표 |
 | `/work:browser` | Playwright로 aria 스냅샷·콘솔 에러·실패 요청을 텍스트로 뽑아 판정 (일회성) |
+| `/work:view` | 바뀐 화면을 장면별로 찍어 바뀐 자리에 빨간 상자·번호 + 접근 경로를 붙여 Claude artifact로 게시 |
 | `/work:ui` | 디자인(피그마·시안)에서 값 추출 → 디자인 시스템 매핑 → 구현 → 렌더 값 대조 |
 | `/work:perf` | 스로틀 고정 기준선 측정 → 원인 확정(커버리지·시프트 범인) → 수정 → 재측정 → 예산 |
 | `/work:feature` | Jira 없이 요구사항을 구현·테스트·PR까지 |
@@ -180,7 +181,8 @@ cd claude/plugins/work && zip -r ../../../work.plugin . -x "*.DS_Store"
 | `ticket` · `plan` · Jira 전이 | **Atlassian MCP 서버** (Rovo) |
 | `pr` (Bitbucket) | Atlassian MCP + `write_bitbucket` 권한 |
 | `pr` (Forgejo) | `FORGEJO_TOKEN`, `FORGEJO_URL` 환경변수 (`/work:setting`으로 안내) |
-| `browser` · `e2e` · `ui` · `perf` | `npm i -D @playwright/test` + `npx playwright install chromium` |
+| `browser` · `e2e` · `ui` · `perf` · `view` | `npm i -D @playwright/test` + `npx playwright install chromium` |
+| `view` 게시 | **claude-artifacts MCP** (Claude 앱·claude.ai 연결) |
 | `ui` (피그마 소스일 때) | Figma MCP 서버. 이미지·스크린샷만 있으면 없어도 된다 |
 | `migrate` | 프로젝트 마이그레이션 도구 (Prisma / TypeORM / Flyway / Liquibase) |
 
